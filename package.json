@@ -1,0 +1,13 @@
+{
+  "name": "soft-dashboard-ui",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build-pages.cjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

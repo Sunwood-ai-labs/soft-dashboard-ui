@@ -1,0 +1,4 @@
+interface:
+  display_name: "Soft Dashboard UI"
+  short_description: "Design refined, interactive dashboards and planners"
+  default_prompt: "Use $soft-dashboard-ui to build an interactive dashboard with soft surfaces and a clear visual hierarchy."

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凪スタジオ | 展示会サイトの進行</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172e31; --muted:#4f6668; --accent:#276f63; --edge:#d9e6e2;
+  --paper:#fcfefd; --radius:23px; --space:22px;
+  font-family:"BIZ UDPGothic","Yu Gothic UI","Hiragino Sans",sans-serif;
+}
+* {box-sizing:border-box}
+body {margin:0; min-width:0; color:var(--ink); min-height:100vh; background:radial-gradient(ellipse at 88% 1%,#faefd8 0,transparent 44%),linear-gradient(125deg,#cbdedc,#edf1e4 72%); font-size:14px}
+button,a,input {font:inherit}
+button,a { -webkit-tap-highlight-color:transparent }
+:focus-visible {outline:3px solid #97571e; outline-offset:3px}
+a {color:inherit}
+.frame {width:min(1370px,calc(100% - 72px)); margin:36px auto; display:grid; grid-template-columns:68px minmax(0,1fr); background:#f7fbf8c9; border:1px solid #ffffffd6; border-radius:34px; box-shadow:0 24px 75px #183b3522}
+.rail {display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 8px; border-right:1px solid #d9e6df}
+.rail a,.brand-icon {display:grid; place-items:center; width:42px; height:42px; border-radius:13px; text-decoration:none}
+.rail a:hover,.rail a[aria-current="location"] {background:#deece6; color:#1b594f}
+.brand-icon {background:#20433e; color:#fbfff8; margin-bottom:17px; box-shadow:0 5px 10px #17383126}
+.icon {width:20px;height:20px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round}
+main {min-width:0; padding:24px clamp(18px,3.2vw,48px) 32px}
+.topline {display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); padding-bottom:20px; border-bottom:1px solid var(--edge)}
+.topline strong {color:var(--ink)}
+.sample {white-space:nowrap; font-size:11px; padding:6px 10px; border:1px solid var(--edge); border-radius:30px; background:#f7faf5}
+.intro {display:flex; align-items:end; justify-content:space-between; gap:18px; margin:26px 0 24px}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(29px,3.25vw,48px); line-height:1.2; letter-spacing:-.065em; margin-bottom:12px}
+h2 {font-size:18px; letter-spacing:-.025em}
+.caption {font-size:12px; line-height:1.55; color:var(--muted)}
+.segment {display:inline-flex; gap:3px; padding:4px; border:1px solid var(--edge); border-radius:12px; background:#eaf1ee; flex-shrink:0}
+.segment button {border:0; color:var(--muted); cursor:pointer; padding:8px 10px; min-height:36px; border-radius:8px; background:transparent; font-size:12px; white-space:nowrap}
+.segment button:hover {color:var(--ink); background:#f7faf8}
+.segment button[aria-pressed=true] {background:var(--paper); color:#204c45; box-shadow:0 1px 4px #183b3524; font-weight:700}
+.overview,.work {display:grid; gap:var(--space); grid-template-columns:minmax(0,1.6fr) minmax(255px,1fr)}
+.work {margin-top:var(--space)}
+.panel {border:1px solid var(--edge); border-radius:var(--radius); min-width:0; background:var(--paper); padding:23px}
+.panel-title {display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.spotlight {background:linear-gradient(125deg,#1d3f3a,#2f6457); color:#f5fcf8; display:grid; grid-template-columns:1fr minmax(104px,32%); gap:12px; align-items:center; border:1px solid #315d53; box-shadow:0 8px 18px #173b3520; min-height:203px; padding:25px}
+.spotlight .caption {color:#d4e7df}
+.big {display:block; font-size:clamp(41px,5.4vw,76px); font-family:Georgia,serif; line-height:1.02; letter-spacing:-.067em; margin:8px 0}
+.num {font-variant-numeric:tabular-nums}
+.dial {--fraction:0%; width:min(100%,136px); aspect-ratio:1; border-radius:50%; background:conic-gradient(#e5edaa var(--fraction),#ffffff24 0); display:grid; place-items:center; margin:auto}
+.dial::before {content:""; grid-area:1/1; width:85%; aspect-ratio:1; border-radius:50%; background:#2c5b50}
+.dial span {grid-area:1/1; z-index:1; font-size:12px; color:#e1f1e9}
+.metrics {display:grid; grid-template-columns:1fr 1fr; padding:0; overflow:hidden}
+.metric {padding:19px; min-width:0}
+.metric:nth-child(odd) {border-right:1px solid var(--edge)}
+.metric:nth-child(-n+2) {border-bottom:1px solid var(--edge)}
+.metric-value {display:block; font-size:clamp(22px,2.8vw,34px); margin-top:6px; letter-spacing:-.06em; line-height:1.1}
+.unit {font-size:11px; font-weight:400; color:var(--muted); margin-left:4px}
+.tasks {list-style:none; margin:15px 0 0; padding:0}
+.tasks li+li {border-top:1px solid #e5eeea}
+.task {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:11px; cursor:pointer; min-height:49px; padding:7px 0}
+.task input {width:19px; height:19px; margin:0; accent-color:var(--accent)}
+.task-name {overflow-wrap:anywhere; line-height:1.45}
+.task input:checked+.task-name {color:var(--muted); text-decoration:line-through}
+.task time {font-size:11px; color:var(--muted); white-space:nowrap}
+.empty {padding:14px 0; color:var(--muted)}
+.chart {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; list-style:none; margin:22px 0 0; padding:0}
+.chart li {display:grid; justify-items:center; align-content:end; height:133px; gap:5px; color:var(--muted); font-size:11px}
+.chart .bar {width:min(100%,31px); min-height:4px; height:var(--height); border-radius:5px 5px 2px 2px; background:#c0dcd3}
+.chart li:last-child .bar {background:#347e70}
+.chart-label {white-space:nowrap}
+.chart-value {font-size:10px}
+section:target {scroll-margin-top:20px}
+@media(max-width:850px) {
+  .frame {width:calc(100% - 32px); margin:16px auto}
+  .overview,.work {grid-template-columns:1fr}
+}
+@media(max-width:540px) {
+  :root {--space:14px}
+  .frame {display:block; width:calc(100% - 20px); margin:10px auto; border-radius:24px}
+  .rail {flex-direction:row; padding:8px 13px; border-right:0; border-bottom:1px solid var(--edge)}
+  .rail a,.brand-icon {width:44px;height:44px}
+  .brand-icon {margin:0 5px 0 0}
+  main {padding:17px 13px 20px}
+  .topline {padding-bottom:13px}
+  .intro {align-items:flex-start; flex-direction:column; margin:21px 0 17px}
+  .panel {padding:17px}
+  .metrics {padding:0}
+  .spotlight {min-height:160px}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="rail" aria-label="ダッシュボード内の移動">
+    <span class="brand-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6M3 19h18"/></svg></span>
+    <a href="#overview" aria-label="概要" title="概要" aria-current="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="7" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></a>
+    <a href="#tasks" aria-label="タスク" title="タスク"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 2 2 3-4m3 3h10M3 15l2 2 3-4m3 3h10"/></svg></a>
+    <a href="#activity" aria-label="完了数の推移" title="完了数の推移"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15v-3m6 3V5m6 10V8"/></svg></a>
+  </nav>
+  <main>
+    <div class="topline"><strong>凪スタジオ</strong><span class="sample">架空データ</span></div>
+    <section id="overview" aria-labelledby="page-title">
+      <div class="intro">
+        <div><h1 id="page-title">展示会サイトの進行</h1><p class="caption">冬の企画展 · Web制作</p></div>
+        <div class="segment" role="group" aria-label="集計期間">
+          <button type="button" data-period="week" aria-pressed="true">今週</button>
+          <button type="button" data-period="month" aria-pressed="false">直近4週</button>
+        </div>
+      </div>
+      <div class="overview">
+        <section class="panel spotlight" aria-labelledby="progress-title">
+          <div aria-live="polite"><h2 id="progress-title">タスク進捗</h2><strong class="big num" id="progress"></strong><p class="caption" id="progress-detail"></p></div>
+          <div class="dial" aria-hidden="true"><span>完了率</span></div>
+        </section>
+        <div class="panel metrics" aria-live="polite">
+          <div class="metric"><span class="caption">完了</span><strong class="metric-value num"><span id="done-count"></span><small class="unit">件</small></strong></div>
+          <div class="metric"><span class="caption">残り</span><strong class="metric-value num"><span id="remaining-count"></span><small class="unit">件</small></strong></div>
+          <div class="metric"><span class="caption">レビュー待ち</span><strong class="metric-value num"><span id="review-count"></span><small class="unit">件</small></strong></div>
+          <div class="metric"><span class="caption">次の公開日</span><strong class="metric-value num">12/18</strong></div>
+        </div>
+      </div>
+    </section>
+    <div class="work">
+      <section class="panel" id="tasks" aria-labelledby="task-title">
+        <div class="panel-title">
+          <div><h2 id="task-title">直近のタスク</h2><p class="caption">12/1–12/6</p></div>
+          <div class="segment" role="group" aria-label="タスクの絞り込み">
+            <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" data-filter="open" aria-pressed="false">未完了</button>
+            <button type="button" data-filter="done" aria-pressed="false">完了</button>
+          </div>
+        </div>
+        <ul class="tasks" id="task-list"></ul>
+      </section>
+      <section class="panel" id="activity" aria-labelledby="chart-title">
+        <div class="panel-title"><h2 id="chart-title">完了数の推移</h2><span class="caption" id="chart-range"></span></div>
+        <ul class="chart" id="chart" aria-label="期間別のタスク完了数"></ul>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+const tasks = [
+  { id: "layout", name: "トップのレイアウトを決める", date: "2026-12-01", done: true },
+  { id: "image", name: "展示写真を選ぶ", date: "2026-12-02", done: true },
+  { id: "copy", name: "展示紹介の原稿を確定する", date: "2026-12-03", done: false, review: true },
+  { id: "mobile", name: "スマホで会場案内を確認する", date: "2026-12-05", done: false },
+  { id: "qa", name: "チケットへの導線を試す", date: "2026-12-06", done: false }
+];
+const periods = {
+  week: { label: "日別", total: 12, previousDone: 5, previousReview: 1, history: [1, 0, 2, 1, 0, 1], labels: ["月","火","水","木","金","土","今日"] },
+  month: { label: "週別", total: 32, previousDone: 17, previousReview: 3, history: [6, 4, 7], labels: ["3週前","2週前","先週","今週"] }
+};
+const storageKey = "nagi-studio-winter-exhibition-tasks-v1";
+const byId = (id) => document.getElementById(id);
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  for (const task of tasks) {
+    if (typeof saved?.[task.id] === "boolean") task.done = saved[task.id];
+  }
+} catch {
+  // Use the sample state if storage is unavailable.
+}
+
+let period = "week";
+let filter = "all";
+
+function renderOverview() {
+  const data = periods[period];
+  const recentDone = tasks.filter(task => task.done).length;
+  const completed = data.previousDone + recentDone;
+  const progress = Math.round(100 * completed / data.total);
+  const review = data.previousReview + tasks.filter(task => task.review && !task.done).length;
+  byId("progress").textContent = progress + "%";
+  byId("progress-detail").textContent = data.total + " 件中 " + completed + " 件完了";
+  byId("done-count").textContent = completed;
+  byId("remaining-count").textContent = data.total - completed;
+  byId("review-count").textContent = review;
+  document.querySelector(".dial").style.setProperty("--fraction", progress + "%");
+  byId("chart-range").textContent = data.label + " · 件";
+  const values = [...data.history, recentDone];
+  const max = Math.max(1, ...values);
+  byId("chart").style.gridTemplateColumns = "repeat(" + values.length + ", minmax(0, 1fr))";
+  byId("chart").replaceChildren(...values.map((value, index) => {
+    const item = document.createElement("li");
+    const number = document.createElement("span");
+    const bar = document.createElement("span");
+    const label = document.createElement("span");
+    number.className = "chart-value";
+    number.textContent = value;
+    bar.className = "bar";
+    bar.setAttribute("aria-hidden", "true");
+    bar.style.setProperty("--height", (82 * value / max) + "px");
+    label.className = "chart-label";
+    label.textContent = data.labels[index];
+    item.setAttribute("aria-label", data.labels[index] + " " + value + "件");
+    item.append(number, bar, label);
+    return item;
+  }));
+}
+
+function renderTasks() {
+  const visible = tasks.filter(task => filter === "all" || task.done === (filter === "done"));
+  const list = byId("task-list");
+  list.replaceChildren();
+  if (visible.length === 0) {
+    const empty = document.createElement("li");
+    empty.className = "empty";
+    empty.textContent = "該当するタスクはありません";
+    list.append(empty);
+  }
+  for (const task of visible) {
+    const row = document.createElement("li");
+    const label = document.createElement("label");
+    label.className = "task";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = task.done;
+    const name = document.createElement("span");
+    name.className = "task-name";
+    name.textContent = task.name;
+    const date = document.createElement("time");
+    const [, month, day] = task.date.split("-");
+    date.dateTime = task.date;
+    date.textContent = Number(month) + "/" + Number(day);
+    checkbox.addEventListener("change", () => {
+      task.done = checkbox.checked;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(tasks.map(item => [item.id, item.done]))));
+      } catch {
+        // The current interaction still works without persistence.
+      }
+      renderOverview();
+      if (filter !== "all") {
+        renderTasks();
+        if (document.activeElement === document.body) {
+          (list.querySelector("input") || document.querySelector('[data-filter="' + filter + '"]')).focus();
+        }
+      }
+    });
+    label.append(checkbox, name, date);
+    row.append(label);
+    list.append(row);
+  }
+}
+
+for (const [attribute, apply] of [
+  ["period", value => { period = value; renderOverview(); }],
+  ["filter", value => { filter = value; renderTasks(); }]
+]) {
+  const buttons = document.querySelectorAll("[data-" + attribute + "]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      for (const candidate of buttons) candidate.setAttribute("aria-pressed", candidate === button);
+      apply(button.dataset[attribute]);
+    });
+  }
+}
+
+function updateNav() {
+  const destination = location.hash || "#overview";
+  for (const link of document.querySelectorAll(".rail a")) {
+    if (link.hash === destination) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange", updateNav);
+updateNav();
+renderOverview();
+renderTasks();
+</script>
+</body>
+</html>
