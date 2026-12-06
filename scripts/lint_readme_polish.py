@@ -150,13 +150,32 @@ def check_readme(root, name, header, badges, demo, names):
     if badge_rows and (len(badge_rows) != 1 or max(badge_rows) >= first_section or (cover and min(badge_rows) <= cover.row)):
         errors.append("badges must share one row after the header and above the first section")
 
-    if len(names) > 1:
-        language_rows = {}
-        for link, row in rendered.links:
-            language_rows.setdefault(row, set()).add(link.removeprefix("./"))
-        if not any(set(names) <= links and row < first_section and row not in badge_rows and (not badge_rows or row > max(badge_rows))
-                   for row, links in language_rows.items()):
-            errors.append("language links must include every README on a separate row below the badges")
+    navigation = [*names] if len(names) > 1 else []
+    if demo:
+        navigation.append(demo["url"])
+    navigation_rows = set()
+    for destination in navigation:
+        links = [row for link, row in rendered.links
+                 if row < first_section and link.removeprefix("./") == destination]
+        images = [img for img in rendered.images if img.row < first_section and img.link
+                  and img.link.removeprefix("./") == destination]
+        if len(links) != 1 or len(images) != 1 or not images[0].alt.strip():
+            errors.append(f"expected one linked navigation badge above the first section for {destination}")
+            continue
+        img = images[0]
+        if urlsplit(img.source).scheme:
+            https_url(img.source)
+        else:
+            check_image(root, img.source)
+        navigation_rows.add(img.row)
+
+    if navigation_rows and (len(navigation_rows) != 1 or (badge_rows and min(navigation_rows) <= max(badge_rows))):
+        errors.append("language and demo badges must share a separate row below the status badges")
+    for row in navigation_rows:
+        linked_images = [img.link for img in rendered.images if img.row == row and img.link and img.alt.strip()]
+        row_links = [link for link, link_row in rendered.links if link_row == row]
+        if sorted(linked_images) != sorted(row_links):
+            errors.append("every link in the navigation badge row must use a badge image and alt text")
 
     if demo:
         if demo["url"] not in {link for link, _ in rendered.links}:

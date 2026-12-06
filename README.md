@@ -8,7 +8,11 @@
   <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Sunwood-ai-labs/soft-dashboard-ui" alt="MIT License"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/">Open the live demo</a></p>
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-465954" alt="English"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-465954" alt="日本語"></a>
+  <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/"><img src="https://img.shields.io/badge/Open%20the%20live%20demo-22604F" alt="Open the live demo"></a>
+</p>
 
 ## What it includes
 

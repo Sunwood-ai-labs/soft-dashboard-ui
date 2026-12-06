@@ -8,7 +8,11 @@
   <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Sunwood-ai-labs/soft-dashboard-ui" alt="MIT License"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/">操作できるデモ</a></p>
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-465954" alt="English"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-465954" alt="日本語"></a>
+  <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/"><img src="https://img.shields.io/badge/%E6%93%8D%E4%BD%9C%E3%81%A7%E3%81%8D%E3%82%8B%E3%83%87%E3%83%A2-22604F" alt="操作できるデモ"></a>
+</p>
 
 ## 含まれるもの
 

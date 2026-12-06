@@ -67,6 +67,22 @@ class ReadmePolishTests(unittest.TestCase):
         )
         self.assert_failed("README.md:", "github/license")
 
+    def test_plain_links_do_not_count_as_language_or_demo_badges(self):
+        self.replace(
+            "README.md",
+            '<img src="https://img.shields.io/badge/English-465954" alt="English">',
+            "English",
+        )
+        self.replace(
+            "README.ja.md",
+            '<img src="https://img.shields.io/badge/%E6%93%8D%E4%BD%9C%E3%81%A7%E3%81%8D%E3%82%8B%E3%83%87%E3%83%A2-22604F" alt="操作できるデモ">',
+            "操作できるデモ",
+        )
+        self.assert_failed(
+            "README.md: expected one linked navigation badge above the first section for README.md",
+            "README.ja.md: expected one linked navigation badge above the first section for https://sunwood-ai-labs.github.io/soft-dashboard-ui/",
+        )
+
     def test_missing_screenshots_fail_in_either_language(self):
         self.replace("README.md", 'src="assets/readme/demo-desktop.png"', 'src="assets/readme/other.png"')
         self.replace("README.ja.md", 'src="assets/readme/demo-mobile.png"', 'src="assets/readme/other.png"')
