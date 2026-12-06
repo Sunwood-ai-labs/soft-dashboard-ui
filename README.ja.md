@@ -1,10 +1,14 @@
-# Soft Dashboard UI
+<h1 align="center"><img src="assets/readme/header.png" alt="Soft Dashboard UI" width="100%"></h1>
 
-[English](README.md) | [日本語](README.ja.md)
+<p align="center">ダッシュボードの情報配置を決め、細いナビ、見やすい指標、期間切り替えやタスク操作まで実装するCodexスキルです。</p>
 
-落ち着いた面、明快な情報階層、控えめな操作感を組み合わせたダッシュボードを作るためのCodexスキルです。
+<p align="center">
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml"><img src="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml/badge.svg?branch=main" alt="GitHub Actions"></a>
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/releases/latest"><img src="https://img.shields.io/github/v/release/Sunwood-ai-labs/soft-dashboard-ui" alt="Latest release"></a>
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Sunwood-ai-labs/soft-dashboard-ui" alt="MIT License"></a>
+</p>
 
-[リポジトリ](https://github.com/Sunwood-ai-labs/soft-dashboard-ui) · [デモ](https://sunwood-ai-labs.github.io/soft-dashboard-ui/) · MIT
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/">操作できるデモ</a></p>
 
 ## 含まれるもの
 
@@ -63,6 +67,16 @@ GitHub Pagesのデモは [sunwood-ai-labs.github.io/soft-dashboard-ui](https://s
 - ブラウザー内に保存する完了状態
 
 現在のデモはリンク先で確認してください。
+
+### PC版
+
+<img src="assets/readme/demo-desktop.png" alt="PC版。左ナビの横に進捗と指標、下段にタスクとグラフを並べたダッシュボード。" width="100%">
+
+### スマホ版
+
+<img src="assets/readme/demo-mobile.png" alt="スマホ版。上部ナビの下に進捗、指標、タスク、グラフが縦に並ぶダッシュボード。" width="390">
+
+公開デモの初期表示をChromiumで撮影しました。表示幅はPC版1440px、スマホ表示390pxです。
 
 ## 開発とテスト
 

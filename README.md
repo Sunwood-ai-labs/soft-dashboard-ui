@@ -1,10 +1,14 @@
-# Soft Dashboard UI
+<h1 align="center"><img src="assets/readme/header.png" alt="Soft Dashboard UI" width="100%"></h1>
 
-[English](README.md) | [日本語](README.ja.md)
+<p align="center">A Codex skill for designing and implementing dashboards with soft surfaces, compact navigation, clear metrics, and working filters.</p>
 
-A Codex skill for building calm, data-first dashboards with soft surfaces, clear hierarchy, and restrained interaction.
+<p align="center">
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml"><img src="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml/badge.svg?branch=main" alt="GitHub Actions"></a>
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/releases/latest"><img src="https://img.shields.io/github/v/release/Sunwood-ai-labs/soft-dashboard-ui" alt="Latest release"></a>
+  <a href="https://github.com/Sunwood-ai-labs/soft-dashboard-ui/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Sunwood-ai-labs/soft-dashboard-ui" alt="MIT License"></a>
+</p>
 
-[Repository](https://github.com/Sunwood-ai-labs/soft-dashboard-ui) · [Demo](https://sunwood-ai-labs.github.io/soft-dashboard-ui/) · MIT
+<p align="center"><a href="README.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/">Open the live demo</a></p>
 
 ## What it includes
 
@@ -63,6 +67,16 @@ The GitHub Pages demo is available at [sunwood-ai-labs.github.io/soft-dashboard-
 - completion state stored in the browser.
 
 Check the live page for the current demo.
+
+### Desktop
+
+<img src="assets/readme/demo-desktop.png" alt="Desktop dashboard with a left navigation rail, progress metrics, a task list, and a chart." width="100%">
+
+### Mobile
+
+<img src="assets/readme/demo-mobile.png" alt="Mobile dashboard with top navigation and a single-column stack of metrics, tasks, and the chart." width="390">
+
+Both images show the live demo’s initial state in Chromium, at a desktop width of 1440 px and an emulated mobile width of 390 px.
 
 ## Develop and test
 
