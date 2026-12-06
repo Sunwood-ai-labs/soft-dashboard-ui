@@ -84,13 +84,13 @@ Both images show the live demo’s initial state in Chromium, at a desktop width
 
 ## Develop and test
 
-From the repository root:
-
-Run the README checks with Python 3.10 or later. The check runs before dependency installation.
+The README check only requires Python 3.10 or later. From the parent directory of the checkout, run:
 
 ```bash
-npm run test:readme
+python soft-dashboard-ui/scripts/test_readme.py
 ```
+
+Use the absolute path to `test_readme.py` to run it from elsewhere. Inside the repository, `npm run test:readme` is also available. Run the browser tests below from the repository root.
 
 ```bash
 npm ci

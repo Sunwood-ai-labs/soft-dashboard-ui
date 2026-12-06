@@ -84,13 +84,13 @@ GitHub Pagesのデモは [sunwood-ai-labs.github.io/soft-dashboard-ui](https://s
 
 ## 開発とテスト
 
-リポジトリのルートで次を実行します。
-
-READMEの構成チェックは、Python 3.10以上で依存パッケージをインストールする前から実行できます。
+READMEテストはPython 3.10以上だけで実行できます。チェックアウト先の親フォルダーから実行する場合は次のコマンドを使います。
 
 ```bash
-npm run test:readme
+python soft-dashboard-ui/scripts/test_readme.py
 ```
+
+別の場所からは、`test_readme.py` の絶対パスを指定できます。リポジトリ内では `npm run test:readme` も使えます。以下のブラウザーテストはリポジトリのルートで実行します。
 
 ```bash
 npm ci
