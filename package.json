@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.cjs",
+    "test:readme": "python scripts/lint_readme_polish.py --require-demo && python -B tests/test_readme_polish.py",
     "build": "node scripts/build-pages.cjs"
   },
   "license": "MIT",

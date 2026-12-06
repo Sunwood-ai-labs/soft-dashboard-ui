@@ -82,6 +82,12 @@ GitHub Pagesのデモは [sunwood-ai-labs.github.io/soft-dashboard-ui](https://s
 
 リポジトリのルートで次を実行します。
 
+READMEの構成チェックは、Python 3.10以上で依存パッケージをインストールする前から実行できます。
+
+```bash
+npm run test:readme
+```
+
 ```bash
 npm ci
 npx playwright install chromium

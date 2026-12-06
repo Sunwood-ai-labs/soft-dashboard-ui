@@ -1,0 +1,23 @@
+{
+  "readmes": ["README.md", "README.ja.md"],
+  "header": "assets/readme/header.png",
+  "badges": [
+    {
+      "image": "https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml/badge.svg?branch=main",
+      "link": "https://github.com/Sunwood-ai-labs/soft-dashboard-ui/actions/workflows/checks-and-pages.yml"
+    },
+    {
+      "image": "https://img.shields.io/github/v/release/Sunwood-ai-labs/soft-dashboard-ui",
+      "link": "https://github.com/Sunwood-ai-labs/soft-dashboard-ui/releases/latest"
+    },
+    {
+      "image": "https://img.shields.io/github/license/Sunwood-ai-labs/soft-dashboard-ui",
+      "link": "https://github.com/Sunwood-ai-labs/soft-dashboard-ui/blob/main/LICENSE"
+    }
+  ],
+  "demo": {
+    "url": "https://sunwood-ai-labs.github.io/soft-dashboard-ui/",
+    "desktop": "assets/readme/demo-desktop.png",
+    "mobile": "assets/readme/demo-mobile.png"
+  }
+}

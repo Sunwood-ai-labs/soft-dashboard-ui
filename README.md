@@ -82,6 +82,12 @@ Both images show the live demo’s initial state in Chromium, at a desktop width
 
 From the repository root:
 
+Run the README checks with Python 3.10 or later. The check runs before dependency installation.
+
+```bash
+npm run test:readme
+```
+
 ```bash
 npm ci
 npx playwright install chromium
