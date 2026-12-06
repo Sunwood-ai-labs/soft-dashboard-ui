@@ -123,7 +123,7 @@ def https_url(value):
     return value
 
 
-def check_readme(root, name, header, badges, demo, names):
+def check_readme(root, name, header, badges, demo, names, demo_urls=()):
     rendered, first_section = parse_readme(local_path(root, name).read_text(encoding="utf-8-sig"))
     errors = []
 
@@ -184,7 +184,40 @@ def check_readme(root, name, header, badges, demo, names):
         mobile = image_for(demo["mobile"])
         if desktop and mobile and (desktop.row >= mobile.row or desktop.row < first_section):
             errors.append("show the desktop screenshot and then the mobile screenshot in the README body")
+        for other_url in demo_urls:
+            if other_url == demo["url"]:
+                continue
+            if any(link == other_url and row < first_section for link, row in rendered.links):
+                errors.append(f"top navigation must use the {demo['url']} demo link, not {other_url}")
     return [f"{name}: {message}" for message in errors]
+
+
+def locale_spec(config, name):
+    """Resolve one README's optional locale overrides over global defaults."""
+    header = config["header"]
+    demo = config.get("demo")
+    locales = config.get("locales", {})
+    override = locales.get(name, {})
+    if "header" in override:
+        header = override["header"]
+    if "demo" in override:
+        demo_override = override["demo"]
+        if demo_override is None:
+            demo = None
+        else:
+            demo = {**(demo or {}), **demo_override}
+    return header, demo
+
+
+def validate_demo(root, header, demo):
+    if not isinstance(demo, dict) or any(key not in demo for key in ("url", "desktop", "mobile")):
+        raise ValueError("demo URL and both screenshots are required")
+    https_url(demo["url"])
+    references = [local_path(root, demo[key]) for key in ("desktop", "mobile")]
+    if len({local_path(root, header), *references}) != 3 or references[0].read_bytes() == references[1].read_bytes():
+        raise ValueError("header, desktop screenshot, and mobile screenshot must use distinct assets")
+    for key in ("desktop", "mobile"):
+        check_image(root, demo[key])
 
 
 def lint(root, require_demo):
@@ -194,6 +227,21 @@ def lint(root, require_demo):
         raise ValueError("readmes must list README.md and each localized README once")
     if (root / "README.ja.md").is_file() and "README.ja.md" not in names:
         raise ValueError("readmes excludes existing README.ja.md")
+    locales = config.get("locales", {})
+    if not isinstance(locales, dict):
+        raise ValueError("locales must be an object keyed by README path")
+    unknown_locales = set(locales) - set(names)
+    if unknown_locales:
+        raise ValueError(f"locales contains unlisted README(s): {', '.join(sorted(unknown_locales))}")
+    for name, override in locales.items():
+        if not isinstance(override, dict):
+            raise ValueError(f"locale override for {name} must be an object")
+        unknown_keys = set(override) - {"header", "demo"}
+        if unknown_keys:
+            raise ValueError(f"locale override for {name} has unsupported key(s): {', '.join(sorted(unknown_keys))}")
+        if "demo" in override and override["demo"] is not None and not isinstance(override["demo"], dict):
+            raise ValueError(f"locale demo override for {name} must be an object")
+
     header = config["header"]
     check_image(root, header)
     badges = config["badges"]
@@ -206,17 +254,29 @@ def lint(root, require_demo):
     if require_demo and not demo:
         raise ValueError("demo URL and both screenshots are required (--require-demo)")
     if demo:
-        https_url(demo["url"])
-        references = [local_path(root, demo[key]) for key in ("desktop", "mobile")]
-        if len({local_path(root, header), *references}) != 3 or references[0].read_bytes() == references[1].read_bytes():
-            raise ValueError("header, desktop screenshot, and mobile screenshot must use distinct assets")
-        for key in ("desktop", "mobile"):
-            check_image(root, demo[key])
+        validate_demo(root, header, demo)
 
     errors = []
-    for name in names:
+    specs = {name: locale_spec(config, name) for name in names}
+    demo_urls = [demo["url"] for _, demo in specs.values() if demo]
+    used_assets = {}
+    if locales and len(set(demo_urls)) != len(demo_urls):
+        errors.append("localized READMEs must use distinct live demo URLs")
+    for name, (readme_header, readme_demo) in specs.items():
         try:
-            errors.extend(check_readme(root, name, header, badges, demo, names))
+            check_image(root, readme_header)
+            if require_demo and not readme_demo:
+                raise ValueError("demo URL and both screenshots are required (--require-demo)")
+            if readme_demo:
+                validate_demo(root, readme_header, readme_demo)
+                if locales:
+                    for asset in (readme_header, readme_demo["desktop"], readme_demo["mobile"]):
+                        contents = local_path(root, asset).read_bytes()
+                        if contents in used_assets:
+                            errors.append(f"{name}: {asset} duplicates the locale asset in {used_assets[contents]}")
+                        else:
+                            used_assets[contents] = name
+            errors.extend(check_readme(root, name, readme_header, badges, readme_demo, names, demo_urls))
         except (OSError, ValueError) as error:
             errors.append(f"{name}: {error}")
     return names, errors

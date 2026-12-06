@@ -1,5 +1,8 @@
 {
-  "readmes": ["README.md", "README.ja.md"],
+  "readmes": [
+    "README.md",
+    "README.ja.md"
+  ],
   "header": "assets/readme/header.png",
   "badges": [
     {
@@ -19,5 +22,15 @@
     "url": "https://sunwood-ai-labs.github.io/soft-dashboard-ui/",
     "desktop": "assets/readme/demo-desktop.png",
     "mobile": "assets/readme/demo-mobile.png"
+  },
+  "locales": {
+    "README.md": {
+      "header": "assets/readme/en/header.png",
+      "demo": {
+        "url": "https://sunwood-ai-labs.github.io/soft-dashboard-ui/en/",
+        "desktop": "assets/readme/en/demo-desktop.png",
+        "mobile": "assets/readme/en/demo-mobile.png"
+      }
+    }
   }
 }

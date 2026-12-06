@@ -71,3 +71,30 @@ test("the phone layout fits and can be filtered by touch", async () => {
     await browser.close();
   }
 });
+
+test("the English dashboard uses English labels and the same task behavior", async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    page.setDefaultTimeout(5000);
+    const url = process.env.DEMO_EN_URL || new URL("?lang=en", source).href;
+    await page.goto(url);
+    await page.getByRole("heading", { name: "Exhibition website progress", exact: true }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.equal(await page.getByText("Sample data", { exact: true }).count(), 1);
+    assert.equal(await page.getByRole("heading", { name: "Completed tasks over time" }).count(), 1);
+    assert.doesNotMatch(await page.locator("body").innerText(), /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+    await page.getByRole("button", { name: "Last 4 weeks", exact: true }).tap();
+    assert.equal(await page.locator("#progress").innerText(), "59%");
+    await page.getByRole("button", { name: "Open", exact: true }).tap();
+    await page.getByRole("checkbox", { name: /Finalize exhibition copy/ }).tap();
+    assert.equal(await page.locator("#progress").innerText(), "63%");
+    await page.getByRole("link", { name: "Japanese", exact: true }).click();
+    await page.getByRole("heading", { name: "展示会サイトの進行", exact: true }).waitFor();
+    assert.equal(await page.locator("html").getAttribute("lang"), "ja");
+    assert.equal(await page.getByRole("checkbox", { name: /展示紹介の原稿/ }).isChecked(), true);
+  } finally {
+    await browser.close();
+  }
+});

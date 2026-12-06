@@ -45,8 +45,8 @@ class ReadmePolishTests(unittest.TestCase):
     def test_inline_markdown_header_is_supported(self):
         self.replace(
             "README.md",
-            '<h1 align="center"><img src="assets/readme/header.png" alt="Soft Dashboard UI" width="100%"></h1>',
-            "# Soft Dashboard UI\n\n![Soft Dashboard UI](assets/readme/header.png)",
+            '<h1 align="center"><img src="assets/readme/en/header.png" alt="Soft Dashboard UI" width="100%"></h1>',
+            "# Soft Dashboard UI\n\n![Soft Dashboard UI](assets/readme/en/header.png)",
         )
         result = self.run_linter()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -84,7 +84,7 @@ class ReadmePolishTests(unittest.TestCase):
         )
 
     def test_missing_screenshots_fail_in_either_language(self):
-        self.replace("README.md", 'src="assets/readme/demo-desktop.png"', 'src="assets/readme/other.png"')
+        self.replace("README.md", 'src="assets/readme/en/demo-desktop.png"', 'src="assets/readme/other.png"')
         self.replace("README.ja.md", 'src="assets/readme/demo-mobile.png"', 'src="assets/readme/other.png"')
         self.assert_failed("README.md:", "demo-desktop.png", "README.ja.md:", "demo-mobile.png")
 
@@ -101,6 +101,20 @@ class ReadmePolishTests(unittest.TestCase):
         del config["demo"]
         path.write_text(json.dumps(config), encoding="utf-8")
         self.assert_failed("--require-demo")
+
+    def test_japanese_screenshot_cannot_replace_english_capture(self):
+        self.replace("README.md", 'src="assets/readme/en/demo-mobile.png"', 'src="assets/readme/demo-mobile.png"')
+        self.assert_failed("README.md:", "assets/readme/en/demo-mobile.png")
+
+    def test_renamed_japanese_capture_is_still_a_locale_mismatch(self):
+        directory = self.repo / "assets" / "readme"
+        shutil.copyfile(directory / "demo-mobile.png", directory / "en" / "demo-mobile.png")
+        self.assert_failed("duplicates the locale asset")
+
+    def test_japanese_demo_cannot_replace_english_demo_link(self):
+        root = "https://sunwood-ai-labs.github.io/soft-dashboard-ui/"
+        self.replace("README.md", f'href="{root}en/"', f'href="{root}"')
+        self.assert_failed("README.md:", "top navigation", "/en/")
 
     def test_missing_translated_readme_fails(self):
         (self.repo / "README.ja.md").unlink()

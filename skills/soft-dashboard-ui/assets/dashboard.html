@@ -26,6 +26,8 @@ a {color:inherit}
 main {min-width:0; padding:24px clamp(18px,3.2vw,48px) 32px}
 .topline {display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); padding-bottom:20px; border-bottom:1px solid var(--edge)}
 .topline strong {color:var(--ink)}
+.top-actions {display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+.language-switch {font-size:12px; padding:8px; color:#205b51; text-underline-offset:3px}
 .sample {white-space:nowrap; font-size:11px; padding:6px 10px; border:1px solid var(--edge); border-radius:30px; background:#f7faf5}
 .intro {display:flex; align-items:end; justify-content:space-between; gap:18px; margin:26px 0 24px}
 h1,h2,p {margin:0}
@@ -52,7 +54,7 @@ h2 {font-size:18px; letter-spacing:-.025em}
 .metric:nth-child(odd) {border-right:1px solid var(--edge)}
 .metric:nth-child(-n+2) {border-bottom:1px solid var(--edge)}
 .metric-value {display:block; font-size:clamp(22px,2.8vw,34px); margin-top:6px; letter-spacing:-.06em; line-height:1.1}
-.unit {font-size:11px; font-weight:400; color:var(--muted); margin-left:4px}
+.unit {letter-spacing:normal; font-size:11px; font-weight:400; color:var(--muted); margin-left:4px}
 .tasks {list-style:none; margin:15px 0 0; padding:0}
 .tasks li+li {border-top:1px solid #e5eeea}
 .task {display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:11px; cursor:pointer; min-height:49px; padding:7px 0}
@@ -96,7 +98,7 @@ section:target {scroll-margin-top:20px}
     <a href="#activity" aria-label="完了数の推移" title="完了数の推移"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15v-3m6 3V5m6 10V8"/></svg></a>
   </nav>
   <main>
-    <div class="topline"><strong>凪スタジオ</strong><span class="sample">架空データ</span></div>
+    <div class="topline"><strong>凪スタジオ</strong><div class="top-actions"><span class="sample">架空データ</span><a class="language-switch" href="?lang=en">English</a></div></div>
     <section id="overview" aria-labelledby="page-title">
       <div class="intro">
         <div><h1 id="page-title">展示会サイトの進行</h1><p class="caption">冬の企画展 · Web制作</p></div>
@@ -138,6 +140,82 @@ section:target {scroll-margin-top:20px}
   </main>
 </div>
 <script>
+const english = {
+  "凪スタジオ | 展示会サイトの進行": "Nagi Studio | Exhibition website progress",
+  "凪スタジオ": "Nagi Studio",
+  "架空データ": "Sample data",
+  "展示会サイトの進行": "Exhibition website progress",
+  "冬の企画展 · Web制作": "Winter exhibition · Website project",
+  "ダッシュボード内の移動": "Dashboard navigation",
+  "概要": "Overview",
+  "タスク": "Tasks",
+  "完了数の推移": "Completed tasks over time",
+  "集計期間": "Reporting period",
+  "今週": "This week",
+  "直近4週": "Last 4 weeks",
+  "タスク進捗": "Task progress",
+  "完了率": "Complete",
+  "完了": "Done",
+  "残り": "Remaining",
+  "レビュー待ち": "In review",
+  "次の公開日": "Next launch",
+  "12/18": "Dec 18",
+  "12/1–12/6": "Dec 1–6",
+  "件": "tasks",
+  "直近のタスク": "Upcoming tasks",
+  "タスクの絞り込み": "Filter tasks",
+  "すべて": "All",
+  "未完了": "Open",
+  "期間別のタスク完了数": "Completed tasks by period",
+  "トップのレイアウトを決める": "Choose the homepage layout",
+  "展示写真を選ぶ": "Select exhibition photos",
+  "展示紹介の原稿を確定する": "Finalize exhibition copy",
+  "スマホで会場案内を確認する": "Check venue directions on mobile",
+  "チケットへの導線を試す": "Test the ticket link",
+  "該当するタスクはありません": "No matching tasks",
+  "日別": "Daily",
+  "週別": "Weekly",
+  "月": "Mon",
+  "火": "Tue",
+  "水": "Wed",
+  "木": "Thu",
+  "金": "Fri",
+  "土": "Sat",
+  "今日": "Today",
+  "3週前": "3 wk ago",
+  "2週前": "2 wk ago",
+  "先週": "Last week"
+};
+const requestedLanguage = new URLSearchParams(location.search).get("lang");
+const language = ["ja", "en"].includes(requestedLanguage)
+  ? requestedLanguage
+  : document.documentElement.lang;
+const isEnglish = language === "en";
+const translate = (text) => isEnglish && Object.hasOwn(english, text) ? english[text] : text;
+
+document.documentElement.lang = language;
+document.title = translate(document.title);
+const languageLink = document.querySelector(".language-switch");
+const alternate = new URL(location.href);
+alternate.searchParams.set("lang", isEnglish ? "ja" : "en");
+languageLink.href = alternate.href;
+languageLink.textContent = isEnglish ? "Japanese" : "English";
+
+if (isEnglish) {
+  const frame = document.querySelector(".frame");
+  const textNodes = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
+  for (let node = textNodes.nextNode(); node; node = textNodes.nextNode()) {
+    const text = node.nodeValue.trim();
+    if (Object.hasOwn(english, text)) node.nodeValue = node.nodeValue.replace(text, english[text]);
+  }
+  for (const element of frame.querySelectorAll("[title], [aria-label]")) {
+    for (const attribute of ["title", "aria-label"]) {
+      if (element.hasAttribute(attribute)) element.setAttribute(attribute, translate(element.getAttribute(attribute)));
+    }
+  }
+}
+const englishDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
 const tasks = [
   { id: "layout", name: "トップのレイアウトを決める", date: "2026-12-01", done: true },
   { id: "image", name: "展示写真を選ぶ", date: "2026-12-02", done: true },
@@ -171,12 +249,21 @@ function renderOverview() {
   const progress = Math.round(100 * completed / data.total);
   const review = data.previousReview + tasks.filter(task => task.review && !task.done).length;
   byId("progress").textContent = progress + "%";
-  byId("progress-detail").textContent = data.total + " 件中 " + completed + " 件完了";
-  byId("done-count").textContent = completed;
-  byId("remaining-count").textContent = data.total - completed;
-  byId("review-count").textContent = review;
+  byId("progress-detail").textContent = isEnglish
+    ? completed + " of " + data.total + " tasks complete"
+    : data.total + " 件中 " + completed + " 件完了";
+  const counts = {
+    "done-count": completed,
+    "remaining-count": data.total - completed,
+    "review-count": review
+  };
+  for (const [id, count] of Object.entries(counts)) {
+    const metric = byId(id);
+    metric.textContent = count;
+    if (isEnglish) metric.nextElementSibling.textContent = count === 1 ? "task" : "tasks";
+  }
   document.querySelector(".dial").style.setProperty("--fraction", progress + "%");
-  byId("chart-range").textContent = data.label + " · 件";
+  byId("chart-range").textContent = translate(data.label) + " · " + translate("件");
   const values = [...data.history, recentDone];
   const max = Math.max(1, ...values);
   byId("chart").style.gridTemplateColumns = "repeat(" + values.length + ", minmax(0, 1fr))";
@@ -191,8 +278,8 @@ function renderOverview() {
     bar.setAttribute("aria-hidden", "true");
     bar.style.setProperty("--height", (82 * value / max) + "px");
     label.className = "chart-label";
-    label.textContent = data.labels[index];
-    item.setAttribute("aria-label", data.labels[index] + " " + value + "件");
+    label.textContent = translate(data.labels[index]);
+    item.setAttribute("aria-label", label.textContent + (isEnglish ? ", " + value + (value === 1 ? " task" : " tasks") : " " + value + "件"));
     item.append(number, bar, label);
     return item;
   }));
@@ -205,7 +292,7 @@ function renderTasks() {
   if (visible.length === 0) {
     const empty = document.createElement("li");
     empty.className = "empty";
-    empty.textContent = "該当するタスクはありません";
+    empty.textContent = translate("該当するタスクはありません");
     list.append(empty);
   }
   for (const task of visible) {
@@ -217,11 +304,11 @@ function renderTasks() {
     checkbox.checked = task.done;
     const name = document.createElement("span");
     name.className = "task-name";
-    name.textContent = task.name;
+    name.textContent = translate(task.name);
     const date = document.createElement("time");
     const [, month, day] = task.date.split("-");
     date.dateTime = task.date;
-    date.textContent = Number(month) + "/" + Number(day);
+    date.textContent = isEnglish ? englishDate.format(new Date(task.date)) : Number(month) + "/" + Number(day);
     checkbox.addEventListener("change", () => {
       task.done = checkbox.checked;
       try {

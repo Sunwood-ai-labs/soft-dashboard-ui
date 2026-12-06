@@ -1,4 +1,4 @@
-<h1 align="center"><img src="assets/readme/header.png" alt="Soft Dashboard UI" width="100%"></h1>
+<h1 align="center"><img src="assets/readme/en/header.png" alt="Soft Dashboard UI" width="100%"></h1>
 
 <p align="center">A Codex skill for designing and implementing dashboards with soft surfaces, compact navigation, clear metrics, and working filters.</p>
 
@@ -11,14 +11,14 @@
 <p align="center">
   <a href="README.md"><img src="https://img.shields.io/badge/English-465954" alt="English"></a>
   <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-465954" alt="日本語"></a>
-  <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/"><img src="https://img.shields.io/badge/Open%20the%20live%20demo-22604F" alt="Open the live demo"></a>
+  <a href="https://sunwood-ai-labs.github.io/soft-dashboard-ui/en/"><img src="https://img.shields.io/badge/Open%20the%20live%20demo-22604F" alt="Open the live demo"></a>
 </p>
 
 ## What it includes
 
 - A reusable visual system for soft dashboard surfaces, spacing, type, color, and data hierarchy.
 - Layout and interaction guidance for filters, progress views, date ranges, and compact status summaries.
-- A Japanese sample dashboard that demonstrates the system in a real browser page.
+- An interactive sample dashboard in US English and Japanese.
 - Reference material that explains the visual decisions behind the skill.
 
 The skill lives at `skills/soft-dashboard-ui/SKILL.md`. The repository keeps the supporting files beside it:
@@ -63,7 +63,7 @@ The skill provides the visual rules and implementation guidance. Your project re
 
 ## Demo
 
-The GitHub Pages demo is available at [sunwood-ai-labs.github.io/soft-dashboard-ui](https://sunwood-ai-labs.github.io/soft-dashboard-ui/). It is an original Japanese sample project dashboard with:
+The GitHub Pages demo is available at [sunwood-ai-labs.github.io/soft-dashboard-ui](https://sunwood-ai-labs.github.io/soft-dashboard-ui/en/). It is an original English-language sample project dashboard with:
 
 - week and rolling-four-week views,
 - task filtering,
@@ -74,11 +74,11 @@ Check the live page for the current demo.
 
 ### Desktop
 
-<img src="assets/readme/demo-desktop.png" alt="Desktop dashboard with a left navigation rail, progress metrics, a task list, and a chart." width="100%">
+<img src="assets/readme/en/demo-desktop.png" alt="Desktop dashboard with a left navigation rail, progress metrics, a task list, and a chart." width="100%">
 
 ### Mobile
 
-<img src="assets/readme/demo-mobile.png" alt="Mobile dashboard with top navigation and a single-column stack of metrics, tasks, and the chart." width="390">
+<img src="assets/readme/en/demo-mobile.png" alt="Mobile dashboard with top navigation and a single-column stack of metrics, tasks, and the chart." width="390">
 
 Both images show the live demo’s initial state in Chromium, at a desktop width of 1440 px and an emulated mobile width of 390 px.
 

@@ -20,6 +20,7 @@ license: MIT
 
 ## Implement and verify
 
-- In an existing app, keep its data model, components, and state management. For a standalone prototype, copy [the single-file dashboard](assets/dashboard.html). Change the title, organization, project details, launch date, and caption in the markup. Adapt `periods`, `tasks`, and the `storageKey` in the script. Use ISO dates for tasks and label fictional data visibly.
+- In an existing app, keep its data model, components, and state management. For a standalone prototype, copy [the bilingual single-file dashboard](assets/dashboard.html). Japanese is the default. Open it with `?lang=en` for US English, or choose English in the UI. Keep project copy, task wording, date formats, and accessible names current in both locales. Adapt the periods, task fixtures, and storage key to the project. Use stable task IDs across languages and label fictional data visibly.
 - The starter demonstrates project tracking with a week and rolling four-week view, task filtering, and browser-local completion. Give a planner an actual date-to-task relationship and give an analytics view data series with meaningful units.
+- When documenting both languages, show the matching locale in the demo URL, hero image, and desktop and mobile screenshots of each README.
 - Check the real browser at desktop and phone widths. Inspect clipping, long labels, units, and focus. Complete a task and confirm the relevant metrics and chart update. Reload to verify any state the product promises to retain.
